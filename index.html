@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IAA — رصد تنظيم إجرامي مسلح / المنطقة الجنوبية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a111c; --bg2:#0e1826; --panel:#111b2b; --panel2:#182536;
+    --line:rgba(176,150,96,.2); --line2:rgba(255,255,255,.05);
+    --ink:#e8edf5; --muted:#93a2b8; --muted2:#63718a;
+    --gold:#b0914f; --gold2:#cdb173; --goldline:rgba(176,150,96,.32);
+    --green:#4f9d6b; --red:#c15c5c;
+    --glow:0 40px 100px -40px rgba(0,0,0,.92);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  *,*::before,*::after{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+    line-height:1.7;overflow-x:hidden;min-height:100vh;position:relative;
+    background-image:
+      radial-gradient(80vw 60vw at 85% -12%,rgba(60,86,118,.16),transparent 60%),
+      radial-gradient(55vw 55vw at 0% 2%,rgba(120,100,54,.07),transparent 55%),
+      linear-gradient(180deg,#0a1320,#060b13);
+    background-attachment:fixed;
+  }
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/></svg>");
+    opacity:.03;mix-blend-mode:overlay}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;
+    background:radial-gradient(130% 100% at 50% 40%,transparent 55%,rgba(2,7,16,.6) 100%)}
+
+  .kick{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 30px;position:relative;z-index:1}
+  .hr{height:1px;background:linear-gradient(90deg,transparent,var(--goldline),transparent);margin:32px 0;opacity:.7}
+  .rise{opacity:0;transform:translateY(22px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.28s}.d4{animation-delay:.42s}.d5{animation-delay:.55s}
+
+  /* TOP BAR */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 0 8px}
+  .stamp{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.22em;font-size:12px;color:var(--red);
+    border:1.5px solid rgba(224,106,106,.5);padding:7px 14px;border-radius:5px;transform:rotate(-3deg);
+    text-transform:uppercase;box-shadow:inset 0 0 14px rgba(224,106,106,.1)}
+  .agency{display:flex;align-items:center;gap:16px}
+  .agency .txt{text-align:left}
+  .agency .ar{font-weight:800;font-size:18px}
+  .agency .en{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.24em;color:var(--muted2)}
+  .seal{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;position:relative;overflow:hidden;
+    background:transparent;border:0;filter:drop-shadow(0 2px 9px rgba(0,0,0,.55))}
+  .seal img{width:100%;height:100%;object-fit:contain;filter:brightness(.72) saturate(.92) contrast(1.02)}
+  .caserow{display:flex;gap:26px;justify-content:flex-end;flex-wrap:wrap;color:var(--muted2);
+    font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding-bottom:4px}
+  .caserow b{color:var(--gold2);font-weight:600}
+
+  /* HERO */
+  .hero{display:grid;grid-template-columns:310px 1fr;gap:34px;align-items:stretch;padding:26px 0 8px}
+  .portrait{position:relative;border-radius:7px;overflow:hidden;border:1px solid var(--goldline);
+    min-height:400px;background:
+      radial-gradient(120% 85% at 70% 0%,rgba(52,76,106,.42),transparent 62%),
+      linear-gradient(160deg,#13263c,#09141f);
+    display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+  .portrait::before{content:"";position:absolute;inset:0;z-index:2;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);opacity:.5}
+  .portrait .corner{position:absolute;width:26px;height:26px;border:2px solid var(--gold);z-index:3;opacity:.7}
+  .portrait .c1{top:12px;right:12px;border-left:0;border-bottom:0}
+  .portrait .c2{top:12px;left:12px;border-right:0;border-bottom:0}
+  .portrait .c3{bottom:12px;right:12px;border-left:0;border-top:0}
+  .portrait .c4{bottom:12px;left:12px;border-right:0;border-top:0}
+  .portrait .silh{position:absolute;inset:0;z-index:0;background:radial-gradient(62% 58% at 50% 32%,rgba(110,136,168,.42),transparent 64%)}
+  .portrait .char{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:1;filter:brightness(1.13) contrast(1.09) saturate(1.05) drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+  .portrait .prep{position:relative;z-index:3;padding:20px;background:linear-gradient(0deg,rgba(5,8,4,.95),transparent)}
+  .portrait .prep .k{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.26em;color:var(--muted);text-transform:uppercase}
+  .portrait .prep .n{font-family:'Oswald',sans-serif;font-weight:700;font-size:27px;letter-spacing:.06em;margin-top:3px}
+  .portrait .prep .role{font-size:12px;color:var(--gold2);margin-top:2px}
+  .idrow{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .idrow .idval{font-family:'Oswald',sans-serif;font-size:12px;color:var(--muted);letter-spacing:.03em;direction:ltr}
+  .copybtn{cursor:pointer;border:1px solid var(--goldline);background:var(--panel2);color:var(--gold2);border-radius:5px;
+    padding:5px 11px;font-size:11.5px;font-family:inherit;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+  .copybtn:hover{border-color:var(--gold);color:var(--ink)}
+
+  .hero-main{display:flex;flex-direction:column;justify-content:center;padding-bottom:6px}
+  .hero-main .line{display:flex;align-items:center;gap:12px;justify-content:flex-start}
+  .hero-main .line .dash{width:44px;height:1px;background:var(--gold);opacity:.7}
+  .hero-main .sub-en{font-family:'Oswald',sans-serif;letter-spacing:.26em;font-size:13px;color:var(--muted);margin:15px 0 16px;text-transform:uppercase}
+  h1{font-size:clamp(32px,5vw,58px);font-weight:900;line-height:1.12;letter-spacing:-.6px;
+    background:linear-gradient(180deg,#f3f6fb,#c3cfdf);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-main .desc{color:var(--muted);font-size:16px;margin:18px 0 22px;max-width:580px}
+  .status{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:#e8c45a;
+    border:1px solid rgba(232,196,90,.4);background:rgba(232,196,90,.08);padding:11px 22px;border-radius:6px;align-self:flex-start}
+  .status .d{width:9px;height:9px;border-radius:50%;background:#e8c45a;box-shadow:0 0 12px #e8c45a;animation:pulse 2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 22px var(--green)}}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:8px 0 4px}
+  .stat{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);
+    border-radius:7px;padding:30px 26px;text-align:center;position:relative;overflow:hidden;transition:.3s}
+  .stat::before{content:"";position:absolute;top:0;right:0;left:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.22}
+  .stat::after{content:"";position:absolute;inset:8px;border:1px solid var(--goldline);border-radius:3px;pointer-events:none}
+  .stat:hover{transform:translateY(-4px);border-color:var(--goldline)}
+  .stat .big{font-weight:900;font-size:42px;color:var(--gold2);line-height:1;letter-spacing:-1px}
+  .stat .big.txt{font-size:28px;color:var(--ink);letter-spacing:0}
+  .stat .lbl{color:var(--muted);font-size:14px;margin-top:11px}
+  .frameticks{position:relative}
+  .frameticks>.tk{position:absolute;width:13px;height:13px;border:1.5px solid var(--gold2);opacity:.38;z-index:4;pointer-events:none}
+  .frameticks>.tk.t1{top:12px;right:12px;border-left:0;border-bottom:0}
+  .frameticks>.tk.t2{top:12px;left:12px;border-right:0;border-bottom:0}
+  .frameticks>.tk.t3{bottom:12px;right:12px;border-left:0;border-top:0}
+  .frameticks>.tk.t4{bottom:12px;left:12px;border-right:0;border-top:0}
+
+  .oplog-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .oplog-head .counter{font-family:'Oswald',sans-serif;font-weight:700;font-size:46px;color:var(--gold2);line-height:1;transition:.3s}
+  .oplog-head .counter span{color:var(--muted2);font-size:22px;font-weight:300}
+  .oplog-head h2{font-size:clamp(26px,4vw,40px);font-weight:900}
+  .oplog-head .hint{color:var(--muted);font-size:14px;margin-top:6px}
+
+  /* VIEWER */
+  .viewer{display:grid;grid-template-columns:1.3fr 1fr;margin-top:26px;border:1px solid var(--goldline);
+    border-radius:8px;overflow:hidden;background:var(--panel);box-shadow:var(--glow);min-height:440px;position:relative}
+  .viewer::after{content:"";position:absolute;inset:9px;border:1px solid var(--goldline);border-radius:4px;pointer-events:none;z-index:6}
+  .shot{position:relative;min-height:440px;background-size:cover;background-position:center;transition:.6s ease}
+  .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,24,40,.74),transparent 48%)}
+  .shot::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:3;
+    background:linear-gradient(90deg,transparent,rgba(165,156,128,.9),transparent);animation:scan 6s linear infinite;opacity:.25}
+  @keyframes scan{0%{top:0}100%{top:100%}}
+  .shot .num{position:absolute;top:18px;left:18px;z-index:4;font-family:'Oswald',sans-serif;font-weight:700;
+    font-size:13px;letter-spacing:.2em;color:#0d0f0b;background:var(--gold2);padding:6px 13px;border-radius:5px}
+  .shot .live{position:absolute;bottom:18px;left:18px;z-index:4;display:flex;align-items:center;gap:7px;
+    font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.22em;color:#fff;background:rgba(10,14,8,.6);
+    padding:6px 13px;border-radius:5px;backdrop-filter:blur(4px)}
+  .shot .live b{width:7px;height:7px;border-radius:50%;background:#ff5252;box-shadow:0 0 8px #ff5252;animation:bl 1.4s infinite}
+  @keyframes bl{50%{opacity:.3}}
+  .shot .cap{position:absolute;bottom:0;left:0;right:0;z-index:3;padding:10px 16px 10px 90px;font-size:11.5px;color:#d8dcc9;text-align:right;background:linear-gradient(0deg,rgba(10,14,8,.9),transparent)}
+  .vtext{padding:36px 36px 32px;display:flex;flex-direction:column;position:relative}
+  .vtext .vk{font-family:'Oswald',sans-serif;letter-spacing:.24em;font-size:11px;color:var(--gold);text-transform:uppercase}
+  .vtext h3{font-size:26px;font-weight:900;margin:9px 0 15px}
+  .vtext p{color:var(--muted);font-size:15px;flex:1}
+  .vmeta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .vmeta .m{font-size:12.5px;color:var(--ink);background:var(--panel2);border:1px solid var(--line2);padding:8px 14px;border-radius:5px}
+  .vmeta .m b{color:var(--gold2)}
+  .fade{animation:fin .5s ease}@keyframes fin{from{opacity:0;transform:translateX(8px)}to{opacity:1}}
+  .vfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+  .nextbtn{display:inline-flex;align-items:center;gap:9px;font-family:inherit;font-weight:700;font-size:13.5px;
+    color:var(--ink);background:var(--panel2);border:1px solid var(--goldline);padding:11px 20px;border-radius:5px;cursor:pointer;transition:.22s}
+  .nextbtn:hover{border-color:var(--gold);color:var(--gold2)} .nextbtn span{font-size:16px}
+  .vtag{font-size:12px;color:var(--muted2)}
+  .disc{text-align:center;color:var(--muted2);font-size:12px;margin:18px 0 2px}
+
+  /* STRIP */
+  .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:16px}
+  .cell{position:relative;display:flex;align-items:stretch;border:1px solid var(--line2);border-radius:7px;
+    overflow:hidden;cursor:pointer;height:114px;background:var(--panel);transition:.28s}
+  .cell .thumb{width:38%;flex-shrink:0;background-size:cover;background-position:center;position:relative}
+  .cell .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,transparent 0,var(--panel) 94%)}
+  .cell .meta{flex:1;min-width:0;padding:14px 16px 14px 24px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+  .cell .meta .cn{font-family:'Oswald',sans-serif;font-size:11px;color:var(--gold2);letter-spacing:.18em}
+  .cell .meta .t{font-weight:800;font-size:14.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cell .chev{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted2);font-size:16px;transition:.25s}
+  .cell:hover{transform:translateY(-3px);border-color:var(--gold)} .cell:hover .chev{color:var(--gold2);left:9px}
+  .cell.active{border-color:var(--gold);box-shadow:0 0 0 2px rgba(165,156,128,.3);background:var(--panel2)} .cell.active .chev{color:var(--gold2)}
+
+  /* ATTACHMENTS GALLERY */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+  .gitem{border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--panel);position:relative}
+  .gitem .gimg{height:230px;background-size:cover;background-position:center}
+  .gitem .gbar{display:flex;align-items:center;gap:12px;padding:16px 18px;border-top:1px solid var(--line2)}
+  .gitem .gnum{width:30px;height:30px;flex-shrink:0;display:grid;place-items:center;border:1px solid var(--goldline);border-radius:4px;font-family:'Oswald',sans-serif;font-size:11px;color:var(--gold2)}
+  .gitem .gcap{font-size:13.5px;color:var(--muted)}
+  .gitem .gcap b{color:var(--ink);display:block;font-size:14px;margin-bottom:2px}
+
+  /* REPORT BLOCKS */
+  .report-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+  .sblock{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:28px 30px;position:relative}
+  .sblock::after{content:"";position:absolute;inset:8px;border:1px solid var(--goldline);border-radius:3px;pointer-events:none}
+  .sb-head{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+  .sb-head h4{font-size:19px;font-weight:900;white-space:nowrap}
+  .numtag{width:34px;height:34px;flex-shrink:0;display:grid;place-items:center;border:1px solid var(--goldline);border-radius:4px;font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;color:var(--gold2)}
+  .sbline{flex:1;height:1px;background:linear-gradient(90deg,var(--goldline),transparent)}
+  .sbtext{color:var(--muted);font-size:15px;line-height:1.95}
+  .sblist{list-style:none;display:flex;flex-direction:column;gap:13px}
+  .sblist li{display:flex;gap:11px;color:var(--muted);font-size:14.5px}
+  .sblist li::before{content:"";width:7px;height:7px;margin-top:8px;flex-shrink:0;transform:rotate(45deg);background:var(--gold2);opacity:.8}
+  .inforow{padding:14px 2px;border-bottom:1px solid var(--line2)}
+  .inforow:last-child{border-bottom:0}
+  .inforow .l{font-size:13px;color:var(--muted2)}
+  .inforow .v{font-size:15.5px;font-weight:800;margin-top:5px}
+  .inforow .v.na{color:var(--muted)}
+
+  .opfile{margin:40px 0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    border:1px solid var(--line);border-radius:7px;padding:22px 28px;background:var(--panel);flex-wrap:wrap;position:relative}
+  .opfile::after{content:"";position:absolute;inset:7px;border:1px solid var(--goldline);border-radius:3px;pointer-events:none}
+  .opfile .l{font-family:'Oswald',sans-serif;letter-spacing:.22em;font-size:12px;color:var(--muted);text-transform:uppercase}
+  .opfile .r{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .opfile .tag{font-family:'Oswald',sans-serif;font-weight:700;color:var(--gold2);border:1px solid var(--line);padding:8px 16px;border-radius:5px;letter-spacing:.14em;font-size:14px}
+  .foot{text-align:center;color:var(--muted2);font-size:12px;padding:16px 0 42px;letter-spacing:.04em}
+
+  /* INTRO — cinematic emblem reveal */
+  @property --ang{syntax:'<angle>';inherits:true;initial-value:0deg}
+  @keyframes drawAng{from{--ang:0deg}to{--ang:360deg}}
+  #intro{position:fixed;inset:0;z-index:3000;overflow:hidden;display:grid;place-items:center;background:#000;transition:opacity 1s ease,visibility 1s}
+  #intro.hide{opacity:0;visibility:hidden}
+  #intro #fx{position:absolute;inset:0;z-index:1;opacity:.6}
+  #intro .scan-noise{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:overlay;opacity:.07;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    animation:noiseFlick .18s steps(2) infinite}
+  @keyframes noiseFlick{0%{transform:translate(0,0)}50%{transform:translate(-2%,1%)}100%{transform:translate(1%,-1%)}}
+  #intro .scanlines{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.35;
+    background:repeating-linear-gradient(0deg,rgba(180,200,230,.05) 0 1px,transparent 1px 3px)}
+  #intro .vig{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(130% 100% at 50% 50%,transparent 38%,rgba(0,0,0,.85))}
+  .logo-stage{position:relative;z-index:5;width:min(62vw,360px);height:min(62vw,360px)}
+  .logo-glow{position:absolute;left:50%;top:50%;width:150%;height:150%;transform:translate(-50%,-50%);border-radius:50%;z-index:0;
+    pointer-events:none;background:radial-gradient(circle,rgba(170,148,100,.11),rgba(170,148,100,.035) 42%,transparent 66%);
+    opacity:0;animation:glowUp 1.6s ease .3s forwards}
+  @keyframes glowUp{0%{opacity:0}100%{opacity:.85}}
+  .logo-stage .lg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .lg.base{opacity:0;filter:saturate(.62) brightness(.82) contrast(.95);animation:logoFade 1.1s ease 1.8s forwards}
+  @keyframes logoFade{to{opacity:.92}}
+  .lines{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:6;pointer-events:none;
+    filter:drop-shadow(0 0 6px rgba(190,162,104,.35));animation:linesOut .7s ease 2.6s forwards}
+  @keyframes linesOut{to{opacity:0}}
+  .lg.gr,.lg.gc,.scanbar,.sweep{display:none}
+  @keyframes emblemReveal{
+    0%{opacity:0;filter:brightness(1.5) saturate(.55) blur(2px)}
+    14%{opacity:.3;filter:brightness(1.35) saturate(.65) blur(1px)}
+    32%{opacity:.62;filter:brightness(1.2) saturate(.8) blur(.3px)}
+    42%{opacity:.42}
+    50%{opacity:.85;filter:brightness(1.1) saturate(.9)}
+    56%{opacity:.46}
+    64%{opacity:.95;filter:brightness(1.04)}
+    78%{opacity:.84}
+    88%{opacity:1;filter:none}
+    100%{opacity:1;filter:none}}
+  .lg.gr,.lg.gc{opacity:0;mix-blend-mode:screen}
+  .lg.gr{filter:sepia(1) saturate(7) hue-rotate(-35deg)}
+  .lg.gc{filter:sepia(1) saturate(7) hue-rotate(150deg)}
+  #intro.glitch .lg.gr{opacity:.5;transform:translate(4px,-2px);animation:gslice .18s steps(2) infinite}
+  #intro.glitch .lg.gc{opacity:.5;transform:translate(-4px,2px);animation:gslice2 .2s steps(2) infinite}
+  #intro.glitch .logo-stage{animation:stageGlitch .5s steps(3) 2}
+  @keyframes gslice{0%{clip-path:inset(10% 0 78% 0)}50%{clip-path:inset(55% 0 30% 0)}100%{clip-path:inset(78% 0 8% 0)}}
+  @keyframes gslice2{0%{clip-path:inset(70% 0 18% 0)}50%{clip-path:inset(30% 0 55% 0)}100%{clip-path:inset(5% 0 85% 0)}}
+  @keyframes stageGlitch{0%{transform:translateX(0)}20%{transform:translateX(-4px)}40%{transform:translateX(5px);opacity:.75}60%{transform:translateX(-2px)}80%{transform:translateX(3px);opacity:.9}100%{transform:translateX(0);opacity:1}}
+  .scanbar{position:absolute;inset:0;z-index:6;pointer-events:none;
+    -webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;
+    background:linear-gradient(0deg,transparent 47%,rgba(210,185,130,.8) 50%,transparent 53%);
+    background-size:100% 240%;opacity:0;animation:scanMove 2.6s ease-in-out .8s 1,scanFade 2.6s ease .8s 1}
+  @keyframes scanMove{0%{background-position:0 -130%}100%{background-position:0 130%}}
+  @keyframes scanFade{0%{opacity:0}8%{opacity:1}88%{opacity:1}100%{opacity:0}}
+  .sweep{position:absolute;inset:0;z-index:7;pointer-events:none;
+    -webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;
+    background:linear-gradient(115deg,transparent 38%,rgba(255,250,235,0) 44%,rgba(255,250,235,.9) 50%,rgba(255,250,235,0) 56%,transparent 62%);
+    background-size:280% 280%;background-position:140% 0;opacity:0;animation:sweepMove 1.5s ease 5.1s 1}
+  @keyframes sweepMove{0%{opacity:0;background-position:140% 0}12%{opacity:1}100%{opacity:0;background-position:-50% 0}}
+  .intro-cap{position:absolute;left:0;right:0;bottom:12%;z-index:8;text-align:center;opacity:0;animation:fadeUp 1s ease 1s forwards}
+  .intro-cap .t1{font-family:'Oswald',sans-serif;letter-spacing:.34em;font-size:14px;color:var(--gold2);text-transform:uppercase}
+  .intro-cap .t2{font-family:'Oswald',sans-serif;letter-spacing:.2em;font-size:11px;color:var(--muted2);margin-top:8px;text-transform:uppercase;min-height:14px}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .sound-btn{position:absolute;top:24px;right:26px;z-index:9;cursor:pointer;font-family:'Oswald',sans-serif;letter-spacing:.14em;
+    font-size:12px;color:var(--gold2);background:rgba(12,14,20,.5);border:1px solid var(--goldline);padding:10px 18px;border-radius:6px;
+    text-transform:uppercase;transition:.2s;display:flex;align-items:center;gap:8px}
+  .sound-btn:hover{border-color:var(--gold);color:#fff}
+  .sfx-toggle{position:fixed;left:20px;bottom:20px;z-index:1500;width:44px;height:44px;border-radius:50%;cursor:pointer;
+    background:rgba(16,27,43,.8);border:1px solid var(--goldline);color:var(--gold2);font-size:18px;display:grid;place-items:center;
+    transition:.2s;backdrop-filter:blur(6px)}
+  .sfx-toggle:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .sfx-toggle.off{color:var(--muted2);opacity:.7}
+
+  @media(max-width:960px){
+    .hero{grid-template-columns:1fr} .portrait{min-height:300px}
+    .viewer{grid-template-columns:1fr} .shot{min-height:260px}
+    .strip{grid-template-columns:repeat(2,1fr)} .stats{grid-template-columns:1fr}
+    .topbar{flex-wrap:wrap} .report-grid,.gallery{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- INTRO / شاشة الدخول -->
+<div id="intro">
+  <canvas id="fx"></canvas>
+  <div class="scan-noise"></div>
+  <div class="scanlines"></div>
+  <div class="vig"></div>
+  <button class="sound-btn" id="soundBtn" onclick="toggleSound(event)"><span>🔊</span> تشغيل الصوت / ENABLE SOUND</button>
+  <div class="logo-stage">
+    <div class="logo-glow"></div>
+    <img class="lg base" src="logo.png" alt="Secret Service I.A.A" />
+    <img class="lines" src="lines.svg" alt="" aria-hidden="true" />
+    <img class="lg gr" src="logo.png" alt="" aria-hidden="true" />
+    <img class="lg gc" src="logo.png" alt="" aria-hidden="true" />
+    <div class="scanbar"></div>
+    <div class="sweep"></div>
+  </div>
+  <div class="intro-cap">
+    <div class="t1">SECRET SERVICE · I.A.A</div>
+    <div class="t2" id="introStatus">INITIALIZING SECURE LINK…</div>
+  </div>
+</div>
+
+<button id="sfxToggle" class="sfx-toggle" title="الصوت" onclick="toggleSfx(event)">🔊</button>
+
+<div class="wrap">
+
+  <div class="topbar rise d1">
+    <div class="stamp">● سري للغاية · TOP SECRET</div>
+    <div class="agency">
+      <div class="txt">
+        <div class="ar">إدارة الاستخبارات والعمليات الخاصة</div>
+        <div class="en">SECRET SERVICE | I.A.A</div>
+      </div>
+      <div class="seal"><img src="logo.png" alt="SECRET SERVICE / I.A.A" /></div>
+    </div>
+  </div>
+  <div class="caserow rise d1">
+    <span>Case No. <b>IAA-04</b></span>
+    <span>Classification <b style="color:var(--red)">Top Secret</b></span>
+    <span>Suspect <b>South Org</b></span>
+    <span>Status <b style="color:#e8c45a">Contained / Ongoing</b></span>
+  </div>
+  <div class="hr"></div>
+
+  <div class="hero">
+    <div class="portrait rise d2">
+      <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      <div class="silh"></div>
+      <img class="char" src="char.png" alt="Robert Ather" />
+      <div class="prep">
+        <div class="k">Report Prepared By</div>
+        <div class="n">ROBERT ATHER</div>
+        <div class="role">ضابط ميداني — جهاز الاستخبارات والعمليات الخاصة</div>
+      </div>
+    </div>
+    <div class="hero-main rise d3">
+      <div class="line"><span class="dash"></span><span class="kick">إدارة التقارير العملياتية</span></div>
+      <div class="sub-en">Southern District / Case File</div>
+      <h1>رصد تنظيم إجرامي مسلح<br>في المنطقة الجنوبية</h1>
+      <p class="desc">تقرير استخباراتي يوثّق مجريات القضية والتهديدات حسب وصف الحالة.</p>
+      <div class="status"><span class="d"></span> تمت السيطرة — التحقيقات مستمرة</div>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+
+  <div class="stats rise d3">
+    <div class="stat frameticks"><span class="tk t1"></span><span class="tk t2"></span><span class="tk t3"></span><span class="tk t4"></span><div class="big txt">جنوب المدينة</div><div class="lbl">موقع النشاط</div></div>
+    <div class="stat frameticks"><span class="tk t1"></span><span class="tk t2"></span><span class="tk t3"></span><span class="tk t4"></span><div class="big txt">تنظيم مسلح</div><div class="lbl">طبيعة القضية</div></div>
+    <div class="stat frameticks"><span class="tk t1"></span><span class="tk t2"></span><span class="tk t3"></span><span class="tk t4"></span><div class="big txt">S.W.A.T</div><div class="lbl">الإسناد الأمني</div></div>
+  </div>
+
+  <div class="oplog rise d4">
+    <div class="hr"></div>
+    <div class="oplog-head">
+      <div>
+        <div class="kick">Case File / Visual Record</div>
+        <h2 style="margin-top:8px">مجريات العملية</h2>
+        <div class="hint">اختر أي مرحلة عشان تطلع لك تفاصيلها والصورة الخاصة فيها.</div>
+      </div>
+      <div class="counter" id="counter">01 <span>/ 05</span></div>
+    </div>
+
+    <div class="viewer">
+      <div class="shot" id="shot">
+        <span class="num" id="shot-num">المرحلة 01</span>
+        <span class="live"><b></b> VISUAL RECORD</span>
+        <span class="cap" id="shot-cap"></span>
+      </div>
+      <div class="vtext">
+        <div class="vk" id="v-k"></div>
+        <h3 id="v-title"></h3>
+        <p id="v-desc"></p>
+        <div class="vmeta" id="v-meta"></div>
+        <div class="vfoot">
+          <button class="nextbtn" onclick="nextStage()">المرحلة التالية <span>›</span></button>
+          <span class="vtag">حسب وصف الحالة</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="strip" id="strip"></div>
+  </div>
+
+  <!-- REPORT + INFO -->
+  <div class="report-grid">
+    <div class="sblock">
+      <div class="sb-head"><h4>التوصيات الاستخباراتية</h4><span class="numtag">05</span><span class="sbline"></span></div>
+      <ul class="sblist">
+        <li>استكمال التحقيقات بشأن هوية الشخص الملقّب بـ«فواز».</li>
+        <li>الكشف عن الهيكل التنظيمي للمجموعة الإجرامية.</li>
+        <li>التحقيق في مصادر الأسلحة والذخائر التي تم توزيعها.</li>
+        <li>مراجعة الأدلة والصور التي وثّقها العميل مشعل سلمان.</li>
+        <li>التحقق من ارتباط المجموعة بالاعتداء على العميلين الاستخباراتيين.</li>
+        <li>استمرار المتابعة الاستخباراتية للأنشطة الإجرامية المرتبطة بالقضية.</li>
+      </ul>
+    </div>
+    <div class="sblock">
+      <div class="sb-head"><h4>معلومات القضية</h4><span class="numtag">01</span><span class="sbline"></span></div>
+      <div class="inforow"><div class="l">التصنيف الأمني</div><div class="v" style="color:var(--red)">سري للغاية · TOP SECRET</div></div>
+      <div class="inforow"><div class="l">عنوان القضية</div><div class="v">رصد تنظيم إجرامي مسلح في المنطقة الجنوبية</div></div>
+      <div class="inforow"><div class="l">العميل المسؤول عن الرصد</div><div class="v">مشعل سلمان</div></div>
+      <div class="inforow"><div class="l">الجهات المشاركة</div><div class="v">جهاز الاستخبارات – S.W.A.T</div></div>
+      <div class="inforow"><div class="l">حالة العملية</div><div class="v" style="color:#e8c45a">تمت السيطرة – التحقيقات مستمرة</div></div>
+    </div>
+  </div>
+
+
+  <div class="opfile">
+    <div class="l">Operation File</div>
+    <div class="r"><span class="tag">IAA / 04</span><span class="tag">SOUTHERN DISTRICT</span></div>
+  </div>
+  <div class="foot">© وكالة الشؤون الدولية · تقرير عملياتي</div>
+</div>
+
+<script>
+const stages=[
+  {n:'01',title:'بداية الواقعة',k:'Stage 01 — Incident',img:'stage1.jpg',cap:'المركبة المتعطّلة في موقع الاشتباك',
+   desc:'ورد بلاغ من العميلين الاستخباراتيين علي عبدالله وسنوب مارلي يفيد باحتمالية وقوع اشتباك مع عدد من المواطنين، وعقب ذلك وقع اشتباك مسلّح بالقرب من الشقق القديمة وتحديدًا أمام محل الملابس. وعند مباشرة العميل مشعل سلمان للموقع، تم رصد مركبة متعطّلة وسقوط العميلين، قبل وصول أحد العناصر العسكرية ونقلهما إلى المستشفى، مع توثيق المركبة بالصور ضمن أدلة القضية.',
+   meta:[['الموقع','الشقق القديمة'],['الإصابات','عميلان'],['الإجراء','توثيق وإخلاء']]},
+  {n:'02',title:'المعلومات الاستخباراتية',k:'Stage 02 — Intel',img:'stage2.jpg',cap:'مجموعة إجرامية تنشط في المنطقة الجنوبية',
+   desc:'أشارت المعلومات الأولية إلى احتمالية ارتباط المتورطين بمجموعة إجرامية كبيرة تنشط في المنطقة الجنوبية، وتضم أشخاصًا منتمين إلى عصابات مختلفة، ويُشتبه بأن المسؤول عنها شخص يُلقّب بـ«فواز». كما تشير المعلومات إلى ارتباط المجموعة بتصرفات عدائية واشتباكات متكررة مع الجهات الأمنية.',
+   meta:[['المنطقة','الجنوبية'],['المشتبه','فواز'],['النشاط','عدائي متكرر']]},
+  {n:'03',title:'الرصد والتحري الميداني',k:'Stage 03 — Surveillance',img:'stage3.jpg',cap:'رصد توزيع أسلحة وذخائر على المجموعة',
+   desc:'على إثر المعلومات الواردة، توجّه العميل مشعل سلمان إلى المنطقة الجنوبية لمباشرة أعمال الرصد والتحري وجمع الأدلة والتوثيق بالصور. وخلال الرصد، تمكّن من ملاحظة أحد الأشخاص أثناء توزيعه الأسلحة والذخائر على مجموعة من المتواجدين في الموقع، مما عزّز الاشتباه بوجود نشاط إجرامي منظّم.',
+   meta:[['الرصد','ميداني'],['المرصود','توزيع أسلحة'],['الاشتباه','نشاط منظّم']]},
+  {n:'04',title:'التدخل الأمني ونتائج العملية',k:'Stage 04 — Intervention',img:'stage4.jpg',cap:'التعامل مع الحالة بالتنسيق مع S.W.A.T',
+   desc:'تم التعامل مع الحالة بالتنسيق مع قوات S.W.A.T، وأسفرت العملية الأمنية عن إسقاط جميع العناصر المسلحة المتورطة والسيطرة الكاملة على الحالة.',
+   meta:[['الإسناد','S.W.A.T'],['النتيجة','إسقاط المسلحين'],['الحالة','سيطرة كاملة']]},
+  {n:'05',title:'التوصيات الاستخباراتية',k:'Stage 05 — Recommendations',img:'stage5.jpg',cap:'توثيق المركبة ضمن أدلة القضية',
+   desc:'استكمال التحقيقات بشأن هوية الملقّب بـ«فواز»، والكشف عن الهيكل التنظيمي للمجموعة، والتحقيق في مصادر الأسلحة والذخائر الموزّعة، ومراجعة الأدلة والصور التي وثّقها العميل مشعل سلمان، والتحقق من ارتباط المجموعة بالاعتداء على العميلين، واستمرار المتابعة الاستخباراتية.',
+   meta:[['المتابعة','مستمرة'],['الهدف','تفكيك التنظيم'],['الأدلة','قيد المراجعة']]},
+];
+let active=0;
+const shot=document.getElementById('shot'),shotNum=document.getElementById('shot-num'),shotCap=document.getElementById('shot-cap'),
+      counter=document.getElementById('counter'),vK=document.getElementById('v-k'),vTitle=document.getElementById('v-title'),
+      vDesc=document.getElementById('v-desc'),vMeta=document.getElementById('v-meta'),strip=document.getElementById('strip'),vtext=document.querySelector('.vtext');
+function render(i){
+  active=i;const s=stages[i];
+  counter.innerHTML=`${s.n} <span>/ 05</span>`;
+  shotNum.textContent='المرحلة '+s.n;
+  shot.style.backgroundImage=`url("${s.img}")`;
+  shotCap.textContent=s.cap;
+  vK.textContent=s.k;vTitle.textContent=s.title;vDesc.textContent=s.desc;
+  vMeta.innerHTML=s.meta.map(m=>`<div class="m"><b>${m[0]}:</b> ${m[1]}</div>`).join('');
+  vtext.classList.remove('fade');void vtext.offsetWidth;vtext.classList.add('fade');
+  document.querySelectorAll('.cell').forEach((c,ci)=>c.classList.toggle('active',ci===i));
+}
+strip.innerHTML=stages.map((s,i)=>`
+  <div class="cell" onclick="render(${i})">
+    <div class="thumb" style="background-image:url('${s.img}')"></div>
+    <div class="meta"><span class="cn">${s.n}</span><span class="t">${s.title}</span></div>
+    <span class="chev">‹</span>
+  </div>`).join('');
+function nextStage(){render((active+1)%stages.length);}
+
+/* ---------- INTRO: digital rain FX ---------- */
+(function(){
+  const cv=document.getElementById('fx'); if(!cv) return;
+  const ctx=cv.getContext('2d'); let raf,running=true,drops=[],flash=0;
+  const glyphs='0123456789ABCDEF<>/\\#*+=░▒';
+  let cols,fs;
+  function resize(){cv.width=innerWidth;cv.height=innerHeight;fs=Math.max(12,Math.round(innerWidth/120));
+    cols=Math.floor(cv.width/fs);drops=Array.from({length:cols},()=>Math.random()*-cv.height);}
+  function loop(){ if(!running)return;
+    ctx.fillStyle='rgba(2,4,8,0.16)';ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.font=fs+'px monospace';
+    for(let i=0;i<cols;i++){
+      const ch=glyphs[(Math.random()*glyphs.length)|0];
+      const x=i*fs,y=drops[i];
+      ctx.fillStyle='rgba(205,180,120,'+(Math.random()*0.35+0.08).toFixed(2)+')';
+      ctx.fillText(ch,x,y);
+      if(y>cv.height&&Math.random()>0.975) drops[i]=0; else drops[i]=y+fs;
+    }
+    if(flash>0){ctx.fillStyle='rgba(205,180,120,'+(flash*0.08).toFixed(3)+')';ctx.fillRect(0,0,cv.width,cv.height);flash-=0.08;}
+    raf=requestAnimationFrame(loop);}
+  resize();loop();addEventListener('resize',resize);
+  window.__fxFlash=()=>{flash=1;};
+  window.__stopFx=()=>{running=false;cancelAnimationFrame(raf);};
+})();
+
+let __entered=false;
+function enterReport(){
+  if(__entered)return; __entered=true;
+  const it=document.getElementById('intro'); if(!it)return;
+  it.classList.add('hide');
+  if(window.__stopFx) setTimeout(window.__stopFx,1000);
+  setTimeout(()=>{it.style.display='none';},1050);
+}
+/* cinematic timeline — reconstruct, glitch, light sweep, hold, fade */
+(function cinematic(){
+  const it=document.getElementById('intro'),st=document.getElementById('introStatus');
+  if(!it) return;
+  const set=(t,txt)=>setTimeout(()=>{if(st)st.textContent=txt;},t);
+  set(300,'INITIALIZING SECURE LINK…');
+  set(1200,'TRACING EMBLEM OUTLINES…');
+  set(2700,'RENDERING EMBLEM…');
+  set(3500,'EMBLEM VERIFIED ✓');
+  setTimeout(()=>{enterReport();},4300);
+})();
+
+let __audioCtx=null,__nodes=null;
+function toggleSound(e){
+  if(e) e.stopPropagation();
+  const btn=document.getElementById('soundBtn');
+  try{
+    if(!__audioCtx){
+      const AC=window.AudioContext||window.webkitAudioContext; __audioCtx=new AC();
+      const g=__audioCtx.createGain(); g.gain.value=0; g.connect(__audioCtx.destination);
+      const o1=__audioCtx.createOscillator(); o1.type='sine'; o1.frequency.value=58;
+      const o2=__audioCtx.createOscillator(); o2.type='sine'; o2.frequency.value=87;
+      const lp=__audioCtx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=320;
+      o1.connect(lp); o2.connect(lp); lp.connect(g); o1.start(); o2.start();
+      __nodes={g};
+      g.gain.linearRampToValueAtTime(0.06,__audioCtx.currentTime+1.2);
+      btn.innerHTML='<span>🔈</span> إيقاف الصوت / MUTE';
+    } else {
+      const on=__nodes.g.gain.value>0.001;
+      __nodes.g.gain.linearRampToValueAtTime(on?0:0.06,__audioCtx.currentTime+.4);
+      btn.innerHTML = on ? '<span>🔊</span> تشغيل الصوت / ENABLE SOUND' : '<span>🔈</span> إيقاف الصوت / MUTE';
+    }
+  }catch(err){}
+}
+document.getElementById('intro').addEventListener('click',function(ev){
+  if(ev.target.closest('.sound-btn'))return;
+  enterReport();
+});
+
+/* ---------- SFX engine (WebAudio, no files) ---------- */
+const SFX=(function(){
+  let ctx=null,master=null,muted=false;
+  function ensure(){ if(ctx)return ctx;
+    const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return null;
+    ctx=new AC(); master=ctx.createGain(); master.gain.value=0.5; master.connect(ctx.destination); return ctx; }
+  function tone(o){ const c=ensure(); if(!c||muted)return;
+    const t=c.currentTime+(o.delay||0), osc=c.createOscillator(), g=c.createGain();
+    osc.type=o.type||'triangle'; osc.frequency.setValueAtTime(o.freq,t);
+    if(o.slideTo) osc.frequency.exponentialRampToValueAtTime(o.slideTo,t+(o.dur||0.08));
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(o.gain||0.14,t+0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+(o.dur||0.08));
+    osc.connect(g); g.connect(master); osc.start(t); osc.stop(t+(o.dur||0.08)+0.03); }
+  function noise(o){ const c=ensure(); if(!c||muted)return;
+    const t=c.currentTime, dur=o.dur||0.25, n=c.createBufferSource(),
+      buf=c.createBuffer(1,Math.floor(c.sampleRate*dur),c.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+    n.buffer=buf; const f=c.createBiquadFilter(); f.type=o.type||'highpass'; f.frequency.value=o.freq||800;
+    const g=c.createGain(); g.gain.setValueAtTime(o.gain||0.14,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    n.connect(f); f.connect(g); g.connect(master); n.start(t); n.stop(t+dur); }
+  const s={
+    hover:()=>tone({freq:640,dur:0.035,type:'sine',gain:0.05}),
+    click:()=>tone({freq:480,dur:0.045,type:'triangle',gain:0.08}),
+    select:()=>{tone({freq:520,dur:0.05,type:'triangle',gain:0.1});tone({freq:800,dur:0.08,type:'triangle',gain:0.09,delay:0.045});},
+    confirm:()=>{tone({freq:523,dur:0.08,gain:0.1});tone({freq:659,dur:0.08,gain:0.1,delay:0.07});tone({freq:784,dur:0.12,gain:0.1,delay:0.14});},
+    whoosh:()=>{
+      noise({dur:0.55,gain:0.05,type:'lowpass',freq:1100});
+      tone({freq:196,slideTo:523,dur:0.5,type:'sine',gain:0.07});
+      tone({freq:392,slideTo:784,dur:0.55,type:'triangle',gain:0.035,delay:0.04});
+      tone({freq:659,dur:0.5,type:'sine',gain:0.05,delay:0.28});
+    },
+    glitch:()=>{noise({dur:0.18,gain:0.12,type:'highpass',freq:1300});tone({freq:150,slideTo:55,dur:0.22,type:'sawtooth',gain:0.07});}
+  };
+  return {ensure,play:(k)=>{(s[k]||(()=>{}))();},setMuted:v=>{muted=v;},toggle:()=>{muted=!muted;return muted;},isMuted:()=>muted};
+})();
+
+/* resume audio on first user gesture */
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,function _r(){
+  const c=SFX.ensure(); if(c&&c.state==='suspended')c.resume();
+},{once:true}));
+
+/* click SFX by target */
+document.addEventListener('click',function(e){
+  if(SFX.isMuted())return;
+  const t=e.target;
+  if(t.closest('#sfxToggle'))return;
+  if(t.closest('.cell')) SFX.play('select');
+  else if(t.closest('.copybtn')) SFX.play('confirm');
+  else if(t.closest('.nextbtn,.sound-btn,button,a')) SFX.play('click');
+});
+/* hover SFX (throttled per element) */
+(function(){ const sel='.cell,.nextbtn,.sound-btn,.sfx-toggle,.stat'; let last=null;
+  document.addEventListener('mouseover',function(e){
+    if(SFX.isMuted())return; const el=e.target.closest(sel);
+    if(el&&el!==last){last=el;SFX.play('hover');} else if(!el) last=null;
+  });
+})();
+/* transition cue */
+const __origEnter=enterReport;
+enterReport=function(){ if(!__entered) SFX.play('whoosh'); __origEnter(); };
+
+function toggleSfx(e){ if(e)e.stopPropagation();
+  const muted=SFX.toggle(); const b=document.getElementById('sfxToggle');
+  b.textContent=muted?'🔇':'🔊'; b.classList.toggle('off',muted);
+  if(!muted){const c=SFX.ensure(); if(c&&c.state==='suspended')c.resume(); SFX.play('click');}
+}
+function copyID(){
+  const id=document.getElementById('idval').textContent.trim();
+  const btn=document.getElementById('copybtn');
+  const done=()=>{const t=btn.textContent;btn.textContent='✓ تم النسخ';setTimeout(()=>btn.textContent=t,1400);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(id).then(done).catch(fallback);}
+  else fallback();
+  function fallback(){const ta=document.createElement('textarea');ta.value=id;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);}
+}
+render(0);
+</script>
+</body>
+</html>
